@@ -3,22 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>the menu</title>
 <style>
-  :root { --bg: #eef1ea; --fg: #25302a; --muted: #6f7b72; --accent: #4f7a5e; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #14181d; --fg: #eee6d8; --muted: #9a9486; --accent: #e0a458; } }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
-         background: var(--bg); color: var(--fg); font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  h1 { font-weight: 300; letter-spacing: .12em; text-transform: lowercase; font-size: 2rem; margin: 0 0 12px; }
-  p { color: var(--muted); letter-spacing: .06em; text-transform: lowercase; margin: 0; }
-  hr { width: 40px; border: 0; border-top: 2px solid var(--accent); margin: 20px auto; }
+  /* c. sage (light) and b. dusk (dark): follows the guest's phone setting. System fonts, no external requests. */
+  :root { --bg: #eef1ea; --fg: #25302a; --muted: #6f7b72; --rule: #d3dacd; --accent: #4f7a5e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14181d; --fg: #eee6d8; --muted: #9a9486; --rule: #2a3038; --accent: #e0a458; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { font-weight: 300; font-size: 2.1rem; letter-spacing: .14em; text-transform: lowercase; margin: 0; }
+  .tag { color: var(--muted); letter-spacing: .08em; text-transform: lowercase; margin: 10px 0 0; font-size: .95rem; }
+  nav { display: flex; gap: 28px; margin: 34px 0 4px; border-bottom: 1px solid var(--rule); }
+  nav button { font: inherit; background: none; border: 0; padding: 0 0 12px; font-size: .95rem; letter-spacing: .24em; text-transform: lowercase; color: var(--muted); cursor: pointer; min-height: 44px; }
+  nav button[aria-selected="true"] { color: var(--fg); border-bottom: 2px solid var(--accent); margin-bottom: -1px; }
+  h2 { font-weight: 400; font-size: 1.6rem; letter-spacing: .2em; text-transform: lowercase; color: var(--accent); margin: 40px 0 4px; }
+  .item { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-child { border-bottom: 0; }
+  .name { font-size: 1.15rem; letter-spacing: .04em; text-transform: lowercase; }
+  .desc { color: var(--muted); font-size: .95rem; margin-top: 4px; text-transform: lowercase; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-  <main>
-    <h1>the menu</h1>
-    <hr>
-    <p>returns at the next party</p>
-  </main>
+<main>
+  <h1>the menu</h1>
+  <p class="tag">tonight</p>
+  <nav role="tablist">
+    <button type="button" role="tab" id="tab-food" aria-selected="true" data-tab="food">food</button>
+    <button type="button" role="tab" id="tab-drinks" aria-selected="false" data-tab="drinks">drinks</button>
+  </nav>
+  <div id="food">
+    <h2>to start</h2>
+    <div class="item">
+      <div class="name">baguette</div>
+      <div class="desc">seasoned olive oil for dipping</div>
+    </div>
+    <div class="item">
+      <div class="name">tossed salad</div>
+      <div class="desc">homemade ranch dressing and croutons</div>
+    </div>
+    <h2>main</h2>
+    <div class="item">
+      <div class="name">beef tenderloin and lobster tail</div>
+      <div class="desc">seared and roasted tenderloin with broiled lobster tail</div>
+    </div>
+    <div class="item">
+      <div class="name">roasted vegetables</div>
+      <div class="desc">shallots, potatoes, carrots</div>
+    </div>
+    <h2>sauces</h2>
+    <div class="item">
+      <div class="name">cowboy butter</div>
+    </div>
+    <div class="item">
+      <div class="name">creamy horseradish</div>
+    </div>
+    <div class="item">
+      <div class="name">red wine reduction</div>
+    </div>
+    <div class="item">
+      <div class="name">chimichurri</div>
+    </div>
+    <h2>dessert</h2>
+    <div class="item">
+      <div class="name">lava cake</div>
+    </div>
+    <div class="item">
+      <div class="name">crème brûlée</div>
+    </div>
+    <div class="item">
+      <div class="name">chocolate cup</div>
+    </div>
+  </div>
+  <div id="drinks" hidden>
+    <h2>cocktails</h2>
+    <div class="item">
+      <div class="name">candycane margarita</div>
+      <div class="desc">seasonal two tone coconut margarita with cranberry juice</div>
+    </div>
+    <div class="item">
+      <div class="name">fireside fizz</div>
+      <div class="desc">bourbon with orange juice and pomegranate, sparkling citrus finish</div>
+    </div>
+    <div class="item">
+      <div class="name">mistletoe kiss</div>
+      <div class="desc">vodka with fresh lemon and rosemary syrup, topped with club soda</div>
+    </div>
+    <div class="item">
+      <div class="name">french 75</div>
+      <div class="desc">gin with fresh lemon and simple syrup, topped with Champagne</div>
+    </div>
+    <h2>no alcohol</h2>
+    <div class="item">
+      <div class="name">sparkling grapefruit</div>
+      <div class="desc">grapefruit, rosemary, soda</div>
+    </div>
+  </div>
+</main>
+<script>
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      ["food", "drinks"].forEach(function (t) {
+        document.getElementById(t).hidden = t !== b.dataset.tab;
+        document.getElementById("tab-" + t).setAttribute("aria-selected", String(t === b.dataset.tab));
+      });
+    });
+  });
+</script>
 </body>
 </html>
